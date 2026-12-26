@@ -1,14 +1,13 @@
 {% set name = "latexcodec" %}
-{% set version = "2.0.1" %}
-{% set sha256 = "eda36ddfc969f86c9a8fdd50c12b484fa42dbfa33b84422144643b60081ca022" %}
+{% set version = "3.0.1" %}
+{% set sha256 = "e78a6911cd72f9dec35031c6ec23584de6842bfbc4610a9678868d14cdfb0357" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  fn: {{ name }}-{{ version }}.tar.gz
-  url: https://github.com/mcmtroffaes/{{ name }}/archive/{{ version }}.tar.gz
+  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
   sha256: {{ sha256 }}
 
 build:
@@ -19,16 +18,19 @@ build:
 requirements:
   host:
     - pip
-    - python
+    - python {{ python_min }}
     - setuptools
-    - six
   run:
-    - python
-    - six
+    - python >={{ python_min }}
 
 test:
   imports:
     - latexcodec
+  requires:
+    - pip
+    - python {{ python_min }}
+  commands:
+    - pip check
 
 about:
   home: https://github.com/mcmtroffaes/{{ name }}
